@@ -54,6 +54,34 @@ def rechercher(liste):
         numero = saisir_numero("donner le N° de la tache : ", len(liste))
         print("la tache existe :", liste[numero-1][0])
 
+def modifier(liste):
+    if len(liste) == 0:
+        print("aucune tache a modifier")
+    else:
+        numero = saisir_numero("donner le N° de la tache a modifier : ", len(liste))
+        nouvelle_tache = saisir_texte("donner la nouvelle tache : ")
+        liste[numero-1][0] = nouvelle_tache
+        print("modification avec succes !")
+    return liste
+
+def supprimer(liste):
+    if len(liste) == 0:
+        print("aucune tache a supprimer.")
+    else:
+        numero = saisir_numero("Donner le N° de la tache a supprimer : ", len(liste))
+        liste.pop(numero-1)
+        print("suppression avec succes !")
+    return liste
+
+def marquer(liste):
+    if len(liste) == 0:
+        print("aucune tache disponible.")
+    else:
+        numero = saisir_numero("donner le N° de la tache terminee : ", len(liste))
+        liste[numero-1][1] = "terminee"
+        print("tache marquee comme terminee !")
+    return liste
+
 def saisir_choix():
     while True:
         try:
@@ -72,6 +100,9 @@ def commande(liste):
         print("1 : Afficher")
         print("2 : Ajouter")
         print("3 : Rechercher")
+        print("4 : Supprimer")
+        print("5 : Marquer comme terminee")
+        print("6 : Modifier")
         choix = saisir_choix()
         match choix:
             case 1:
@@ -80,6 +111,12 @@ def commande(liste):
                 ajouter(liste)
             case 3:
                 rechercher(liste)
+            case 4:
+                supprimer(liste)
+            case 5:
+                marquer(liste)
+            case 6:
+                modifier(liste)
             case 0 :
                 print("Au revoir !")
                 break
