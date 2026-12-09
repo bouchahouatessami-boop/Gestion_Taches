@@ -47,6 +47,12 @@ def afficher(liste):
     else:
         for i in range(len(liste)):
             print(i+1, "-", liste[i][0], ":", liste[i][1])
+def rechercher(liste):
+    if len(liste) == 0:
+        print("aucune tache a rechercher")
+    else:
+        numero = saisir_numero("donner le N° de la tache : ", len(liste))
+        print("la tache existe :", liste[numero-1][0])
 
 def saisir_choix():
     while True:
@@ -65,12 +71,15 @@ def commande(liste):
         print("0 : Quitter")
         print("1 : Afficher")
         print("2 : Ajouter")
+        print("3 : Rechercher")
         choix = saisir_choix()
         match choix:
             case 1:
                 afficher(liste)
             case 2 :
                 ajouter(liste)
+            case 3:
+                rechercher(liste)
             case 0 :
                 print("Au revoir !")
                 break
