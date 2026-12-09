@@ -1,7 +1,7 @@
 # Gestion des tâches
 
 ## Description
-Application Python simple permettant de gérer les tâches quotidiennes.
+Application de gestion des taches quotidiennes
 
 ## Fonctionnalités
 - Ajouter une tâche
