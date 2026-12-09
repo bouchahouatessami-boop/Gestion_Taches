@@ -1,3 +1,5 @@
+import csv
+FICHIER = "taches.csv"
 def saisir1():
     while True:
         try:
@@ -82,6 +84,45 @@ def marquer(liste):
         print("tache marquee comme terminee !")
     return liste
 
+def sauvegarder(liste):
+    f = None
+    try:
+        f = open(FICHIER, "w", newline="", encoding="utf-8")
+        ecrivain = csv.writer(f)
+        ecrivain.writerow(["Tache", "Etat"])
+        for tache in liste:
+            ecrivain.writerow(tache)
+        f.close()
+        f = None
+        print("sauvegarde avec succes !")
+    except (OSError, csv.Error):
+        print("erreur pendant la sauvegarde !")
+    finally:
+        if f is not None:
+            f.close()
+
+def recharger(listee):
+    liste = []
+    f = None
+    try:
+        f = open(FICHIER, "r", encoding="utf-8")
+        lecteur = csv.reader(f)
+        next(lecteur, None)
+        for ligne in lecteur:
+            if len(ligne) == 2:
+                liste.append(ligne)
+        print("rechargement avec succes !")
+        return liste
+    except FileNotFoundError:
+        print("le fichier CSV n'existe pas encore !")
+        return listee
+    except (OSError, csv.Error, UnicodeError):
+        print("erreur pendant la lecture du fichier !")
+        return listee
+    finally:
+        if f is not None:
+            f.close()
+
 def saisir_choix():
     while True:
         try:
@@ -103,6 +144,8 @@ def commande(liste):
         print("4 : Supprimer")
         print("5 : Marquer comme terminee")
         print("6 : Modifier")
+        print("7 : Sauvegarder")
+        print("8 : Recharger")
         choix = saisir_choix()
         match choix:
             case 1:
@@ -117,6 +160,10 @@ def commande(liste):
                 marquer(liste)
             case 6:
                 modifier(liste)
+            case 7:
+                sauvegarder(liste)
+            case 8:
+                liste = recharger(liste)
             case 0 :
                 print("Au revoir !")
                 break
@@ -124,8 +171,10 @@ def commande(liste):
 
 
 #pp
-n = saisir1()
-liste = saisir2(n)
+liste = recharger([])
+if len(liste) == 0:
+    n = saisir1()
+    liste = saisir2(n)
 liste = commande(liste)
  
 
